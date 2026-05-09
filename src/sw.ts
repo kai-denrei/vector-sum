@@ -18,7 +18,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(self.registration.navigationPreload?.enable?.() ?? Promise.resolve());
 });
 
-const offlineFallback = '/offline.html';
+const offlineFallback = `${self.registration.scope}offline.html`;
 
 // HTML navigation — NetworkFirst with 3s timeout, fallback to offline.html.
 registerRoute(
