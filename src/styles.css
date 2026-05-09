@@ -37,3 +37,13 @@ body {
     padding: 6px 8px !important;
   }
 }
+
+/* Lunch tab: collapse the two-column grid below 860px */
+@media (max-width: 860px) {
+  [data-lunch-main] {
+    grid-template-columns: 1fr !important;
+  }
+  [data-lunch-canvas] {
+    max-height: min(80vw, 70vh) !important;
+  }
+}

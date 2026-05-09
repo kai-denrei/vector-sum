@@ -18,3 +18,16 @@ Terse audit trail. New entries appended top-to-bottom.
 - SW registers via `virtual:pwa-register` dynamic import in `main.tsx`; `registerType: 'prompt'` so `skipWaiting()` is consent-gated through the toast.
 - Sticky preset row on mobile: skipped. Would have either floated over the canvas or pushed it down on every scroll. Wins outweighed by losses.
 - Service worker caches Google Fonts CDN (CacheFirst, 1y). Without this the first offline open in a fresh PWA install would render with system fonts.
+
+## Lunch tab — v0.1
+
+- Third tab `#lunch` added next to `#simulator` and `#philosophy`. Hash-routing extended in `App.tsx`, tab list extended in `Header.tsx`. Share-state suffix preservation extended to lunch (`#lunch?s=...`).
+- Renderer is **SVG**, not canvas. Six dishes + seven agents is small enough that DOM nodes are not a problem, and labels reflow / scale without manual text metrics. Only thing that needed canvas-style work was the arrowhead polygon.
+- Engine semantics for **constraint+pref agents** deviate from the design doc's "centroid of remaining vegan / non-pork dishes" wording. The centroid reading produces Buddha Bowl (300°) as consensus, not Veg Ramen (240°). Single-dish resolution — *the lowest-id dish in the agent's own post-constraint feasible set, magnitude 1.0* — produces Veg Ramen, matches the design's required outcome, and is internally consistent with how the design itself describes the "Ramen" agent's fallback (single dish, not centroid). Logged because it is a real call: design said one thing, geometry required the other.
+- Constraint shape was generalized to `requireTag` | `forbidTag`. The original "eliminatesTags" reading would have eliminated Veg Ramen (which carries both `vegan` and `vegetarian` tags) under the strict-vegan agent, since `vegetarian` is in their elim set. Vegan = "must include `vegan`" is the cleaner predicate.
+- Drag-reorder rolled by hand with `pointerdown` + bounding-box-midpoint hit-test. Long-press (320 ms) on touch; immediate grab on mouse. No drag library — only 7 items.
+- Animation is plain `requestAnimationFrame` over a `t`-in-seconds timeline. Reduced-motion drops to ~15 fps and skips the crimson elimination flash; everything else (label fade, decision-vector growth, consensus highlight) still happens but stepwise.
+- Share-link payload: `{ order: number[] }` only. No pause state, no current `t`. Replay always starts from `t=0`.
+- Canned scenario verified: Pizza(0°), Sushi(60°), Hamburger(120°), Veg-Ramen(240°), Veg-Ramen(240°), Veg-Ramen(240°), one zero — sum/7 = (0.071, -0.124), ‖v‖ ≈ 0.143, θ = 240°. Veg Ramen scores 0.143; Buddha Bowl 0.071. Consensus = Veg Ramen, by a clean 2× margin.
+- "Not hungry" agent rendered as a faint dotted ring at radius 28 (no arrow, no fill). Pref-vetoed agents get a smaller crimson dotted ring. Avatars-on-vector-tip are simple filled dots in the agent's color.
+- No new dependencies. No simulator refactor. No theme-token changes.

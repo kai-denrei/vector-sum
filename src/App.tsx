@@ -10,13 +10,15 @@ import { C, FONT } from './shared/theme';
 
 const Simulator = lazy(() => import('./simulator/VectorCohesionSimulator'));
 const Philosophy = lazy(() => import('./philosophy/Philosophy'));
+const Lunch = lazy(() => import('./lunch/LunchScenario'));
 
-type Tab = 'simulator' | 'philosophy';
+type Tab = 'simulator' | 'lunch' | 'philosophy';
 
 function readTabFromHash(): Tab {
   if (typeof location === 'undefined') return 'simulator';
   const h = location.hash.toLowerCase();
   if (h.startsWith('#philosophy')) return 'philosophy';
+  if (h.startsWith('#lunch')) return 'lunch';
   return 'simulator';
 }
 
@@ -35,11 +37,14 @@ export default function App() {
     const current = location.hash.toLowerCase();
     const desiredPrefix = `#${tab}`;
     if (!current.startsWith(desiredPrefix)) {
-      // Only replace the bare-tab prefix; don't clobber share-state suffixes.
+      // Only replace the bare-tab prefix; don't clobber share-state suffixes
+      // when the suffix belongs to the same tab we're switching to.
       const suffixIdx = current.indexOf('?');
       const suffix = suffixIdx >= 0 ? current.slice(suffixIdx) : '';
-      // If the user just clicked a tab, drop suffix (it was from the other tab).
-      const newHash = `#${tab}${tab === 'simulator' && current.startsWith('#simulator') ? suffix : ''}`;
+      const sameTabSuffix =
+        (tab === 'simulator' && current.startsWith('#simulator')) ||
+        (tab === 'lunch' && current.startsWith('#lunch'));
+      const newHash = `#${tab}${sameTabSuffix ? suffix : ''}`;
       history.replaceState(null, '', newHash);
     }
   }, [tab]);
@@ -74,7 +79,13 @@ export default function App() {
 
         <main style={styles.main}>
           <Suspense fallback={<TabFallback />}>
-            {tab === 'simulator' ? <Simulator /> : <Philosophy />}
+            {tab === 'simulator' ? (
+              <Simulator />
+            ) : tab === 'lunch' ? (
+              <Lunch />
+            ) : (
+              <Philosophy />
+            )}
           </Suspense>
         </main>
 

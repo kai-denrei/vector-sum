@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { C, FONT } from './theme';
 
-type Tab = 'simulator' | 'philosophy';
+type Tab = 'simulator' | 'lunch' | 'philosophy';
 
 type Props = {
   tab: Tab;
@@ -29,7 +29,7 @@ export function Header({ tab, onTabChange, rightSlot }: Props) {
       </div>
 
       <nav style={styles.tabs} aria-label="Sections">
-        {(['simulator', 'philosophy'] as Tab[]).map((t) => (
+        {(['simulator', 'lunch', 'philosophy'] as Tab[]).map((t) => (
           <button
             key={t}
             onClick={() => onTabChange(t)}
