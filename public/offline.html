@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Offline · Vector × Cohesion</title>
+    <meta name="theme-color" content="#0c0a08" />
+    <style>
+      :root {
+        --bg: #0c0a08;
+        --panel: #15120e;
+        --border: #2c2620;
+        --text: #e8e2d6;
+        --textDim: #8a8076;
+        --textFaint: #564f46;
+        --amber: #d9a05a;
+        --amberDim: #9c7a45;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--bg); color: var(--text); min-height: 100dvh; }
+      body {
+        font-family: ui-serif, Georgia, serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      main { max-width: 38rem; width: 100%; }
+      .eyebrow {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--textFaint);
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-weight: 300;
+        font-style: italic;
+        font-size: clamp(34px, 6vw, 52px);
+        margin: 0 0 16px;
+        letter-spacing: -0.01em;
+        color: var(--text);
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--amber);
+      }
+      p {
+        color: var(--textDim);
+        line-height: 1.6;
+        font-size: 17px;
+        max-width: 32em;
+      }
+      .rule {
+        height: 1px;
+        background: linear-gradient(to right, var(--border), var(--border) 40%, transparent);
+        margin: 22px 0 24px;
+      }
+      button {
+        background: transparent;
+        border: 1px solid var(--amberDim);
+        color: var(--amber);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        padding: 12px 22px;
+        cursor: pointer;
+        margin-top: 24px;
+        text-transform: lowercase;
+        min-height: 44px;
+      }
+      button:hover {
+        background: var(--amberDim);
+        color: var(--bg);
+      }
+      .meta {
+        margin-top: 36px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--textFaint);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="eyebrow">CONNECTION · LOST</div>
+      <h1>You are <em>offline</em>.</h1>
+      <div class="rule"></div>
+      <p>The simulation lives in your device. Reconnect to update the application or to fetch a page that has not yet been cached.</p>
+      <button onclick="location.reload()">↻ retry</button>
+      <div class="meta">Vector × Cohesion · v0.1</div>
+    </main>
+  </body>
+</html>

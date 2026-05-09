@@ -1,0 +1,39 @@
+/* Reset + responsive overrides for the simulator (which uses inline style grid). */
+
+html, body, #root {
+  margin: 0;
+  background: #0c0a08;
+}
+body {
+  min-height: 100dvh;
+}
+
+/* Collapse the simulator main grid below ~860px */
+@media (max-width: 860px) {
+  [data-vcs-main] {
+    grid-template-columns: 1fr !important;
+  }
+  [data-vcs-canvas-wrap] {
+    max-height: min(70vh, 100vw) !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+  [data-vcs-notes] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Avoid horizontal overflow caused by long preset button rows on tiny screens */
+@media (max-width: 480px) {
+  [data-vcs-presets] {
+    margin-left: -4px;
+    margin-right: -4px;
+  }
+}
+
+/* Ensure the canvas legend doesn't cover the canvas on very narrow widths */
+@media (max-width: 380px) {
+  [data-vcs-legend] {
+    font-size: 9px !important;
+    padding: 6px 8px !important;
+  }
+}
